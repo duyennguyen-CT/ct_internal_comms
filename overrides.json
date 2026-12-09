@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-04T11:24:44.536Z",
+  "updated": "2026-12-09T04:23:17.057Z",
   "updatedBy": "dashboard",
   "items": {
     "internal-comms-pulse|div.wrap[0]>header.top[0]>div.brand[0]>div.sub[1]": {
@@ -36,6 +36,9 @@
       "d": 1
     },
     "crm-onflow-campaign|#secPerf>p.sec-sub[0]": {
+      "d": 1
+    },
+    "reward-crm-performance|#tab-msg12>section[0]>div.sec-head[0]>p[0]": {
       "d": 1
     }
   }
