@@ -180,6 +180,9 @@ table.plan td.vu{font-size:11.5px;color:var(--ink-2)}
 .mc p{white-space:pre-wrap}
 .mc .ml.day{font-family:var(--f-data);color:var(--push)}
 .mc .mcc{margin-left:auto;font-size:10px;font-family:var(--f-data);color:var(--ink-3)}.mc .mcc.over{color:var(--bad);font-weight:600}
+.mc .mth{display:flex;gap:8px;align-items:baseline}
+.mc .mth>b{flex:1 1 auto;min-width:0}
+.mc .mth>.mcc{flex:none}
 .mbar{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .mbar button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .mbar button:hover{border-color:var(--ink-3)}
@@ -1108,8 +1111,11 @@ function initMsg(cfg){
   /* đếm ký tự title (tính cả emoji, khoảng trắng) */
   function count(mc){
     if(!LIM)return;const t=mc.querySelector('b[data-f]');if(!t)return;
-    let c=mc.querySelector('.mcc');
-    if(!c){c=document.createElement('span');c.className='mcc';mc.querySelector('.mt').appendChild(c)}
+    /* bộ đếm nằm cuối dòng title, không để chung hàng với ngày tháng cho đỡ lẫn */
+    let h=t.parentNode;
+    if(!h.classList.contains('mth')){h=document.createElement('div');h.className='mth';t.parentNode.insertBefore(h,t);h.appendChild(t)}
+    let c=h.querySelector('.mcc');
+    if(!c){c=document.createElement('span');c.className='mcc';h.appendChild(c)}
     const n=[...t.textContent].length;c.textContent=n+'/'+LIM;c.classList.toggle('over',n>LIM);
     c.title=n>LIM?'Title vượt '+LIM+' ký tự':'Số ký tự title';
   }
