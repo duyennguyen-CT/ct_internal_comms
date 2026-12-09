@@ -33,6 +33,19 @@
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
 .wrap{max-width:1280px;margin:0 auto;padding-inline:20px;padding-block:28px 64px;display:flex;flex-direction:column;gap:28px}
+/* Tab message dàn ngang hết màn hình: bảng 7 thứ rất rộng, giữ max-width 1280
+   thì lúc nào cũng phải cuộn ngang. .wide bật khi showTab() mở một tab message. */
+.wrap.wide{max-width:2400px}
+/* Bảng 7 thứ: 3 cột đầu cố định, 7 cột thứ chia đều phần còn lại nên bảng vừa
+   đúng bề ngang màn hình. !important để thắng width inline trong <colgroup>.
+   Dưới 1304px thì .tbl mới cuộn ngang, để mỗi cột thứ không hẹp hơn ~140px. */
+.msgtab table.cal7{width:100%;table-layout:fixed;min-width:1304px}
+.msgtab table.cal7 col:nth-child(1){width:44px!important}
+.msgtab table.cal7 col:nth-child(2){width:170px!important}
+.msgtab table.cal7 col:nth-child(3){width:110px!important}
+.msgtab table.cal7 col:nth-child(n+4){width:auto!important}
+.msgtab table.cal7 td,.msgtab table.cal7 th{min-width:0;overflow-wrap:anywhere}
+.msgtab .mrow .mc{max-width:none}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 h1{font-size:28px;font-weight:800;letter-spacing:-.01em}
 h2{font-size:18px;font-weight:700}
@@ -978,7 +991,7 @@ document.querySelectorAll('#fsc button').forEach(x=>x.setAttribute('aria-pressed
 topfSync();
 
 const TABS=['perf','plan','msg','plan11','msg11','msg12'];
-function showTab(k){if(!TABS.includes(k))k='perf';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));TABS.forEach(t=>{document.getElementById('tab-'+t).hidden=k!==t});document.getElementById('topf').hidden=k!=='perf';try{localStorage.setItem('rwtab',k)}catch(e){}}
+function showTab(k){if(!TABS.includes(k))k='perf';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));TABS.forEach(t=>{document.getElementById('tab-'+t).hidden=k!==t});document.getElementById('topf').hidden=k!=='perf';document.querySelector('.wrap').classList.toggle('wide',k.indexOf('msg')===0);try{localStorage.setItem('rwtab',k)}catch(e){}}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)});
 function applyPer(){
   rows=ROWS[per]; calcVQ(); RP = per==='base' ? RP_BASE : PERIODS[per].rp;

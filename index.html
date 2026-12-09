@@ -69,9 +69,10 @@ iframe[hidden]{display:none}
             reward:{tab:"tab-reward",fr:"fr-reward",src:"reward-crm-performance/",title:"Reward Performance"}};
   var loaded={};
   // GitHub Pages gửi cache-control: max-age=600, nên sau khi deploy trình duyệt
-  // có thể hiện bản cũ tới 10 phút. Gắn thêm ?v=<mốc 5 phút> để tối đa 5 phút là
-  // tự lấy bản mới, nhưng trong cùng 5 phút vẫn dùng cache (file dashboard khá nặng).
-  var BUST="v="+Math.floor(Date.now()/3e5);
+  // có thể hiện bản cũ tới 10 phút. Gắn thêm ?v=<mốc 1 phút> để chậm nhất 1 phút
+  // sau khi đăng là cả team thấy bản mới; trong cùng 1 phút vẫn dùng cache.
+  // Mốc 5 phút cũ cộng với max-age=600 từng làm bản mới mất tới 10 phút mới hiện.
+  var BUST="v="+Math.floor(Date.now()/6e4);
   function pick(){
     var h=(location.hash||"").replace("#","");
     if(KEYS[h])return h;
